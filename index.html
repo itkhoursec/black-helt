@@ -1,206 +1,277 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pôr do sol, skate e cmatrix</title>
-<style>
-:root{
-  --night:#12082a; color-scheme:dark; box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--night);display:flex;align-items:center;justify-content:center}
-canvas{image-rendering:crisp-edges;image-rendering:pixelated;display:block;box-shadow:0 0 0 2px #2c1a52,0 20px 60px rgba(0,0,0,.5)}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoursec | The Underground Elite</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #121218;
+            --accent-gold: #d4af37;
+            --accent-purple: #9d4edd;
+            --accent-cyan: #00f3ff;
+            --text-main: #e0e0e0;
+            --text-muted: #8a8a8a;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.4);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
+        }
+
+        .card h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Stats Bar */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-cyan);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Footer / Channel Link */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            padding: 15px 40px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: transparent;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .channel-link:hover {
+            background: var(--accent-gold);
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .channel-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="Pixel art: uma garota segurando um skate e eu ao lado com um notebook rodando cmatrix, de frente para o mar ao pôr do sol"></canvas>
-<script>
-(()=>{
-const W=160,H=90,HZ=38,DECK=72,FY=80,LX=84;
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-cv.width=W;cv.height=H;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mkL=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d')};
-const back=mkL(),front=mkL();
-const pen=c=>(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};
-const rb=pen(back),rf=pen(front),r=pen(ctx);
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function grad(st,p){
-  for(let i=1;i<st.length;i++)if(p<=st[i][0]){
-    const a=st[i-1],b=st[i],k=(p-a[0])/(b[0]-a[0]),A=hex(a[1]),B=hex(b[1]);
-    return 'rgb('+A.map((v,j)=>Math.round(v+(B[j]-v)*k)).join()+')';
-  }
-  return st[st.length-1][1];
-}
-const disc=(c,cx,cy,rad,col,a)=>{
-  c.globalAlpha=a==null?1:a;c.fillStyle=col;
-  for(let y=-rad;y<=rad;y++){const w=Math.floor(Math.sqrt(rad*rad-y*y+.5));c.fillRect(cx-w,cy+y,w*2+1,1)}
-  c.globalAlpha=1;
-};
-const rnd=(a,b,c)=>{const x=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return x-Math.floor(x)};
 
-/* ---------- camada de fundo: céu, sol, ilha, mar ---------- */
-const SKY=[[0,'#190f3a'],[.3,'#4a1c60'],[.6,'#b0407a'],[.85,'#ff7d5c'],[1,'#ffb86b']];
-const SEA=[[0,'#ff9f6e'],[.12,'#c9507a'],[.4,'#5a2f7a'],[1,'#1b1f4f']];
-for(let y=0;y<HZ;y+=2)rb(0,y,W,2,grad(SKY,y/HZ));
-[[30,.10],[24,.14],[19,.18]].forEach(([rad,a])=>disc(back,80,HZ,rad,'#ffb070',a));
-disc(back,80,HZ,13,'#ff8a5a');disc(back,80,HZ,11,'#ffb870');disc(back,80,HZ,8,'#ffe2a0');
-for(let x=8;x<46;x++){
-  const h=Math.round(6*Math.pow(Math.sin(Math.PI*(x-8)/38),.8)+((x*7)%3===0?1:0));
-  rb(x,HZ-h,1,h,'#2c1448');
-}
-rb(37,HZ-12,2,8,'#2c1448');
-for(let y=HZ;y<DECK;y+=2)rb(0,y,W,2,grad(SEA,(y-HZ)/(DECK-HZ)));
+    <div class="container">
+        <header>
+            <div class="logo">Hoursec</div>
+            <div class="tagline">The Underground Elite Network</div>
+        </header>
 
-/* ---------- camada da frente: guarda-corpo e deck ---------- */
-for(let i=0,y=DECK;y<H;i++,y+=6){
-  rf(0,y,W,5,i%2?'#5d3a50':'#6a4258');
-  rf(0,y+5,W,1,'#2e1a2e');
-  for(let x=(i*37)%48;x<W;x+=48)rf(x,y,1,5,'#2e1a2e');
-}
-rf(0,DECK,W,1,'#c27a68');
-for(let x=6;x<W;x+=28){rf(x,60,3,12,'#2e1a3e');rf(x,60,1,12,'#c9607a')}
-rf(0,60,W,2,'#3a2250');rf(0,60,W,1,'#d86a6a');rf(0,66,W,1,'#2e1a3e');
+        <section class="hero">
+            <h1>Exclusive Access to Digital Fortunes</h1>
+            <p>Join the inner circle where data meets wealth. We curate the most exclusive financial assets in the digital age. No one else has this level of access.</p>
+            <a href="#join" class="cta-btn">Request Invitation</a>
+        </section>
 
-/* ---------- elementos animados ---------- */
-const stars=Array.from({length:28},(_,i)=>({x:Math.floor(rnd(i,1,1)*W),y:Math.floor(rnd(i,2,2)*18)}));
-const clouds=[{x:10,y:9,w:26,s:2.2},{x:90,y:17,w:34,s:1.4},{x:50,y:27,w:22,s:3.2},{x:130,y:6,w:20,s:1.8}];
-const gulls=[{x:20,y:14,s:9,p:0},{x:90,y:22,s:7,p:2},{x:140,y:10,s:11,p:4}];
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">10M+</div>
+                <div class="stat-label">Assets Processed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">98%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Live Drops</div>
+            </div>
+        </div>
 
-function sky(t){
-  stars.forEach((s,i)=>{ctx.globalAlpha=.25+.6*Math.max(0,Math.sin(t*1.5+i));r(s.x,s.y,1,1,'#fff')});
-  ctx.globalAlpha=1;
-  clouds.forEach(c=>{
-    const x=((c.x+t*c.s)%(W+60)+W+60)%(W+60)-30,y=c.y,w=c.w;
-    r(x+4,y,w-10,1,'#ffc7b5');r(x+1,y+1,w-2,1,'#ff9ba9');r(x,y+2,w,1,'#ff9ba9');r(x+2,y+3,w-4,1,'#c25585');
-  });
-  if(t%2<1)r(37,HZ-13,2,1,'#fff2b0');
-}
-function sea(t){
-  for(let j=0,y=HZ+2;y<DECK-1;j++,y+=3){
-    const d=(y-HZ)/(DECK-HZ),sp=(3+d*12)*(j%2?1:-1),len=Math.round(4+d*12);
-    for(let k=0;k<3;k++){
-      const x=(((k*67+j*29+t*sp)%(W+30))+(W+30))%(W+30)-15;
-      ctx.fillStyle='rgba(255,214,170,'+(.34-d*.2).toFixed(2)+')';ctx.fillRect(Math.round(x),y,len,1);
-      ctx.fillStyle='rgba(18,8,50,.28)';ctx.fillRect(Math.round(x+len*.5+6),y+1,Math.round(len*.7),1);
-    }
-  }
-  for(let y=HZ+1;y<DECK;y+=2){
-    const d=(y-HZ)/(DECK-HZ);
-    if(Math.sin(t*3+y*1.3)<-.25)continue;
-    const w=Math.round(5+d*16),cx=80+Math.round(Math.sin(t*1.6+y*.6)*(1+d*3));
-    ctx.fillStyle='rgba(255,226,160,'+(.55-d*.3).toFixed(2)+')';
-    ctx.fillRect(cx-(w>>1),y,w,1);
-  }
-  const bx=Math.round((t*2.5)%(W+20))-10,by=HZ+6;
-  r(bx,by,7,1,'#2a1238');r(bx+1,by+1,5,1,'#2a1238');r(bx+3,by-7,1,7,'#2a1238');
-  for(let i=0;i<6;i++)r(bx+4,by-6+i,Math.ceil((i+1)/1.5),1,'#ffd9c4');
-}
-function birds(t){
-  gulls.forEach(g=>{
-    const x=((g.x+t*g.s)%(W+30)+W+30)%(W+30)-15,y=g.y+Math.round(Math.sin(t*.8+g.p)*2),f=Math.floor(t*3+g.p)%2;
-    r(x,y+f,2,1,'#2a1238');r(x+2,y+1-f,1,1,'#2a1238');r(x+3,y+f,2,1,'#2a1238');
-  });
-}
+        <section class="grid">
+            <div class="card">
+                <h3>Prime Source</h3>
+                <p>Direct feed from high-tier breaches. We filter out the noise, leaving only the premium assets that guarantee maximum yield. From Amex to Visa, we have it all.</p>
+            </div>
+            <div class="card">
+                <h3>Instant Verification</h3>
+                <p>Our proprietary algorithm verifies every single card in real-time. No dead wood. No wasted time. Every asset is checked for balance, issuer, and geolocation before it hits the feed.</p>
+            </div>
+            <div class="card">
+                <h3>The Ostentation Factor</h3>
+                <p>It's not just about money; it's about the lifestyle. Our members turn raw data into luxury. Watch as our community flexes their hauls, from high-end electronics to crypto stacks.</p>
+            </div>
+        </section>
 
-/* ---------- personagens ---------- */
-function shadow(x,hw){
-  ctx.globalAlpha=.32;ctx.fillStyle='#14081e';
-  for(let d=0;d<4;d++){const w=Math.round(hw*Math.sqrt(1-(d/4)*(d/4)))*2;ctx.fillRect(x-w/2,FY-1+d,w,1)}
-  ctx.globalAlpha=1;
-}
-function girl(t){
-  const x=56,y=FY,u=Math.sin(t*2.2)>.5?1:0,sk='#f2b79a',hair='#3a1f33';
-  const sw=k=>Math.round(Math.sin(t*3+k*.6)*1.2+k*.35);
-  for(let k=0;k<14;k++){const yy=y-36+u+k;if(k<10)r(x-7,yy,2,1,hair);r(x+5,yy,2+Math.max(0,sw(k)),1,hair)}
-  r(x-5,y-16,5,14,'#3f5f8f');r(x+1,y-16,5,14,'#3f5f8f');
-  r(x-2,y-16,2,14,'#2f4a73');r(x+4,y-16,2,14,'#2f4a73');
-  r(x-6,y-3,6,3,'#f4f2f8');r(x+1,y-3,6,3,'#f4f2f8');r(x-6,y-1,6,1,'#b9b6cf');r(x+1,y-1,6,1,'#b9b6cf');
-  // skate
-  r(x-14,y-19,5,19,'#35d6c4');r(x-13,y-20,3,1,'#35d6c4');r(x-10,y-19,1,19,'#22a99a');
-  r(x-14,y-12,5,2,'#ff7aa0');r(x-12,y-8,2,2,'#ffe08a');
-  [-17,-4].forEach(o=>{r(x-15,y+o,1,3,'#fff0c8');r(x-9,y+o,1,3,'#fff0c8')});
-  // tronco e braços
-  r(x-6,y-28+u,12,13,'#ff7aa0');r(x+3,y-28+u,3,13,'#e55c85');r(x-6,y-16+u,12,1,'#e55c85');
-  r(x-8,y-28+u,2,4,'#ff7aa0');r(x+6,y-28+u,2,4,'#ff7aa0');
-  r(x-8,y-24+u,2,6,sk);r(x-12,y-19+u,5,2,sk);
-  r(x+6,y-24+u,2,8,sk);r(x+6,y-16+u,2,2,sk);
-  // cabeça
-  r(x-1,y-30+u,2,3,'#d99478');
-  r(x-4,y-39+u,9,10,sk);
-  r(x-3,y-32+u,1,1,'#ff9aa8');r(x+3,y-32+u,1,1,'#ff9aa8');
-  if(t%4.2>4.05){r(x-3,y-34+u,2,1,'#2b1a2a');r(x+1,y-34+u,2,1,'#2b1a2a')}
-  else{r(x-2,y-35+u,1,2,'#2b1a2a');r(x+2,y-35+u,1,2,'#2b1a2a')}
-  r(x-1,y-31+u,3,1,'#c0405a');
-  r(x-5,y-42+u,11,4,hair);r(x-3,y-41+u,3,1,'#6d3a5c');r(x-4,y-38+u,3,1,hair);
-  r(x-5,y-39+u,2,9,hair);r(x+4,y-39+u,2,9,hair);
-}
-function boy(t){
-  const x=108,y=FY,u=Math.sin(t*1.9+1)>.5?1:0,sk='#e8ae8c',hd='#262638',hs='#1a1b2b',hair='#1a1020';
-  r(x-12,y-7,24,7,'#2b3550');r(x-13,y-5,2,5,'#2b3550');r(x+11,y-5,2,5,'#2b3550');r(x-12,y-1,24,1,'#1f2740');
-  r(x-5,y-3,5,3,'#e8e6f0');r(x,y-3,5,3,'#e8e6f0');
-  r(x-7,y-24+u,14,18,hd);r(x-6,y-27+u,12,4,hs);r(x+4,y-24+u,3,17,hs);
-  r(x-2,y-21+u,1,5,'#cfd0dc');r(x+1,y-21+u,1,5,'#cfd0dc');
-  r(x-10,y-23+u,3,6,hd);r(x-12,y-18+u,3,5,hd);r(x-14,y-14+u,3,5,hd);
-  r(x+7,y-23+u,3,14,hd);r(x+8,y-9+u,3,2,sk);
-  r(x-1,y-26+u,3,2,'#c98d70');
-  r(x-4,y-34+u,9,9,sk);
-  r(x-5,y-37+u,11,4,hair);r(x-3,y-38+u,7,1,hair);r(x-5,y-34+u,1,3,hair);r(x+5,y-34+u,1,3,hair);
-  r(x-3,y-37+u,3,1,'#5a3a55');
-  r(x-4,y-32+u,4,3,'#0e0e16');r(x+1,y-32+u,4,3,'#0e0e16');r(x,y-31+u,1,1,'#0e0e16');
-  r(x-3,y-31+u,2,1,'#3dff8a');r(x+2,y-31+u,2,1,'#3dff8a');
-  r(x-1,y-27+u,3,1,'#a8505e');r(x-2,y-28+u,1,1,'#a8505e');r(x+2,y-28+u,1,1,'#a8505e');
-}
-
-/* ---------- notebook com cmatrix ---------- */
-const newCol=()=>({p:-Math.random()*10,s:6+Math.random()*10,l:5+Math.floor(Math.random()*8)});
-const cols=Array.from({length:12},()=>{const c=newCol();c.p=Math.random()*25-8;return c});
-function laptop(t,dt){
-  const y=FY,ix=LX-12,iy=y-18,f=Math.floor(t*10);
-  [[28,.05],[20,.06],[13,.07]].forEach(([rad,a])=>disc(ctx,LX,y-10,rad,'#32ff8a',a));
-  r(LX-13,y-19,26,17,'#2a2d3b');r(LX-13,y-19,26,1,'#4a4f66');
-  r(ix,iy,24,15,'#021a0b');
-  cols.forEach((c,i)=>{
-    c.p+=c.s*dt;
-    if(c.p-c.l>15)Object.assign(c,newCol());
-    for(let k=0;k<c.l;k++){
-      const yy=Math.floor(c.p)-k;
-      if(yy<0||yy>14)continue;
-      const fl=rnd(i,yy,f);
-      ctx.globalAlpha=k===0?1:Math.max(.15,1-k/c.l);
-      ctx.fillStyle=k===0?'#e6ffe9':fl>.5?'#34ff7a':'#12b54d';
-      ctx.fillRect(ix+i*2,iy+yy,1,1);
-      if(fl>.6)ctx.fillRect(ix+i*2+1,iy+yy,1,1);
-    }
-    ctx.globalAlpha=1;
-  });
-  r(LX-14,y-2,28,2,'#8f97aa');r(LX-14,y-2,28,1,'#c3cad8');r(LX-14,y-1,28,1,'#6b7289');
-}
-
-/* ---------- loop ---------- */
-let t0=performance.now(),last=t0;
-function frame(now){
-  const dt=RM?0:Math.min((now-last)/1000,.05);last=now;
-  const t=RM?3:(now-t0)/1000;
-  ctx.drawImage(back.canvas,0,0);
-  sky(t);sea(t);birds(t);
-  ctx.drawImage(front.canvas,0,0);
-  shadow(56,9);shadow(42,4);shadow(108,14);shadow(LX,14);
-  girl(t);boy(t);laptop(t,dt);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-function fit(){
-  const sc=Math.floor(Math.min(innerWidth/W,innerHeight/H));
-  const w=sc>=2?sc*W:Math.min(innerWidth,innerHeight*W/H);
-  cv.style.width=w+'px';cv.style.height=(w*H/W)+'px';
-}
-addEventListener('resize',fit);fit();
-})();
-</script>
-</body>
-</html>
+        <footer id="join">
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">Ready to join the elite? The channel is always active.</p>
+            <a href="https://t.me/hoursec_channel" class="channel-link" target="_blank">
+                <svg viewBox="0 0 24 24">
+                    <path d="M23.414 12.947c0-.512-.307-.97-.782-1.141l-9.965-3.507c-.185-.065-.382-.103-.585-.103-.19 0-.373.034-.543.094l-4.185 1.512-1.903.686c-.16.058-.337.09-.528.09-.498 0-.93-.208-1.234-.536-.092-.1-.173-.21-.238-.326-.117-.214-.185-.459-.185-.718 0-.391.13-.75.347-1.037.106-.142.236-.268.385-.372l4.62-3.366 5.45-3.963c.238-.174.526-.276.838-.276.45 0 .848.214 1.093.543.076.105.14.22.188.342.076.19.119.4.119.62 0 .314-.078.609-.217.868-.09.165-.203.312-.336.439l-5.45 4.92-2.828 2.557c-.28.252-.65.404-1.052.404-.462 0-.869-.183-1.16-.474-.154-.154-.282-.34-.368-.548-.07-.17-.11-.357-.11-.554 0-.24.05-.466.14-.67.07-.16.166-.303.283-.426.205-.214.483-.35.786-.35.233 0 .45.062.638.172l1.924 1.18c.285.175.625.275.99.275.433 0 .822-.153 1.126-.41l.038-.034 8.475-7.643c.246-.22.568-.354.917-.354.424 0 .797.2.995.502.06.1.105.21.13.326.02.094.032.193.032.294 0 .18-.032.352-.092.512-.054.145-.13.275-.225.385-.164.185-.385.303-.63.333l-11.18 1.42c-.14.018-.29.028-.446.028-.47 0-.884-.152-1.21-.41l-.025-.022-2.78-2.05c-.26-.19-.56-.302-.88-.302-.427 0-.8.202-1.03.512-.08.108-.145.23-.19.36-.03.094-.046.194-.046.297 0 .14.02.276.06.405.04.13.105.248.19.35.16.194.39.32.64.36l2.82.42c.36.053.67.25.85.53.11.17.17.37.17.58 0 .24-.07.46-.19.65-.12.19-.28.34-.48.44-.13.07-.28.11-.43.13l-2.04.24c-.18.02-.37.03-.56.03-.46 0-.86-.15-1.17-.41l-.02-.02-1.35-1.15c-.21-.18-.48-.29-.77-.29-.38 0-.71.18-.91.46-.06.09-.11.19-.14.3-.02.08-.03.17-.03.26 0 .12.02.23.05.34.03.11.08.21.15.3.13.17.32.28.53.31l1.37.2c.34.05.64.24.83.52.12.18.18.39.18.61 0 .25-.07.48-.2.68-.13.2-.31.36-.52.47-.14.08-.3.12-.46.14l-1.5.18c-.19.02-.4.03-.61.03-.48 0-.9-.16-1.23-.43l-.02-.02-1.53-1.3c-.24-.2-.55-.32-.88-.32-.44 0-.82.21-1.05.53-.08.11-.14
