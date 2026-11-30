@@ -1,277 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoursec | The Underground Elite</title>
-    <style>
-        :root {
-            --bg-dark: #0a0a0c;
-            --bg-card: #121218;
-            --accent-gold: #d4af37;
-            --accent-purple: #9d4edd;
-            --accent-cyan: #00f3ff;
-            --text-main: #e0e0e0;
-            --text-muted: #8a8a8a;
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: var(--font-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            padding: 3rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 3rem;
-        }
-
-        .logo {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: 5px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .tagline {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #fff;
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
-        }
-
-        .hero p {
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(45deg, var(--accent-purple), var(--accent-cyan));
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.4);
-        }
-
-        /* Grid Layout */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(212, 175, 55, 0.3);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-purple));
-        }
-
-        .card h3 {
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Stats Bar */
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-bottom: 4rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--accent-cyan);
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
-
-        /* Footer / Channel Link */
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .channel-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.2rem;
-            color: var(--accent-gold);
-            text-decoration: none;
-            padding: 15px 40px;
-            border: 2px solid var(--accent-gold);
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            background: transparent;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .channel-link:hover {
-            background: var(--accent-gold);
-            color: #000;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-        }
-
-        .channel-link svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        @media (max-width: 768px) {
-            .logo {
-                font-size: 2rem;
-            }
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            .stats {
-                flex-direction: column;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoursec | Bastidores, status e oportunidades</title>
+<meta name="description" content="Entre para a comunidade Hoursec no Telegram: bastidores da fama, networking e conteúdo exclusivo.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--gold:#d4af37;--gold2:#f3d77a;--green:#00ff88;--purple:#7c3aed;--glass:rgba(255,255,255,.05);--bd:rgba(255,255,255,.1);--mute:#9a9aa6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#ececf1;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.logo{font-family:Montserrat,sans-serif;line-height:1.15}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at 10% 8%,rgba(124,58,237,.28),transparent 70%),radial-gradient(480px 420px at 95% 38%,rgba(212,175,55,.16),transparent 70%),radial-gradient(520px 420px at 25% 98%,rgba(0,255,136,.10),transparent 70%)}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;margin-bottom:10px}
+.lead{color:var(--mute);max-width:560px;margin-bottom:28px}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* header */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(10,10,12,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.5px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font:800 1rem Montserrat,sans-serif;color:#120e00;text-decoration:none;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a8861f);box-shadow:0 0 0 0 rgba(212,175,55,.6);transition:transform .2s;cursor:pointer;border:0;text-align:center}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn:focus-visible,.spin:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.btn svg{width:24px;height:24px;flex:none}
+.btn.pulse{animation:pulse 2s infinite}
+.btn.sm{padding:9px 16px;font-size:.82rem}.btn.sm svg{width:18px;height:18px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.55)}70%{box-shadow:0 0 0 18px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+/* hero */
+.hero{padding:64px 0 40px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.82rem;color:var(--green);border:1px solid rgba(0,255,136,.35);background:rgba(0,255,136,.07);margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(2.2rem,9vw,4.4rem);font-weight:900;max-width:860px;margin:0 auto 18px;background:linear-gradient(180deg,#fff 30%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9b9c4;max-width:600px;margin:0 auto 30px;font-size:1.05rem}
+.timer{margin:26px auto 0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;padding:12px 18px;font-size:.9rem;color:var(--mute)}
+.timer b{font:800 1.15rem Montserrat,sans-serif;color:var(--gold2);letter-spacing:1px;font-variant-numeric:tabular-nums}
+/* roulette */
+.game{text-align:center}
+.stage{position:relative;width:min(320px,82vw);aspect-ratio:1;margin:0 auto 26px}
+.stage::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--gold),var(--purple),var(--green),var(--gold));filter:blur(22px);opacity:.45}
+.stage svg{position:relative;width:100%;height:100%;transition:transform 5s cubic-bezier(.12,.7,.1,1);filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+.ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border:13px solid transparent;border-top:26px solid var(--green);filter:drop-shadow(0 0 8px var(--green))}
+.hub{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;z-index:2;background:#0a0a0c;border:3px solid var(--gold);color:var(--gold);font:900 .8rem Montserrat;display:grid;place-items:center}
+.spin[disabled]{opacity:.6;cursor:wait;animation:none}
+.result{max-width:440px;margin:26px auto 0;padding:24px;display:none;border-color:rgba(0,255,136,.45);box-shadow:0 0 40px rgba(0,255,136,.12)}
+.result.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.result h3{font-size:1.4rem;color:var(--green);margin-bottom:6px}
+.result p{color:#c9c9d3;margin-bottom:18px}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+/* feed + pillars */
+.grid{display:grid;gap:18px}
+.cols{grid-template-columns:1fr}
+.feed{padding:18px;min-height:372px;overflow:hidden}
+.feed h3{font-size:1rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.feed h3 small{font:500 .72rem Inter;color:var(--mute)}
+.feed ul{list-style:none;display:grid;gap:10px}
+.feed li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:.92rem;animation:slide .6s ease}
+.feed li span.ic{font-size:1.3rem}
+.feed li em{margin-left:auto;font-style:normal;font-size:.72rem;color:var(--mute);white-space:nowrap}
+@keyframes slide{from{opacity:0;transform:translateY(-16px)}}
+.pillars{display:grid;gap:18px}
+.card{padding:24px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.6);box-shadow:0 10px 40px rgba(212,175,55,.12)}
+.card .ic{font-size:1.8rem;margin-bottom:10px;display:block}
+.card h3{font-size:1.15rem;margin-bottom:6px;color:var(--gold2)}
+.card p{color:var(--mute);font-size:.95rem}
+.final{text-align:center}
+.final .glass{padding:44px 22px;border-color:rgba(212,175,55,.4)}
+.final p{color:var(--mute);margin:0 auto 24px;max-width:480px}
+footer{border-top:1px solid var(--bd);padding:30px 0;text-align:center;color:var(--mute);font-size:.82rem}
+footer p{max-width:620px;margin:6px auto 0}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(min-width:820px){.cols{grid-template-columns:1fr 1.1fr;align-items:start}.pillars{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 
-    <div class="container">
-        <header>
-            <div class="logo">Hoursec</div>
-            <div class="tagline">The Underground Elite Network</div>
-        </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
 
-        <section class="hero">
-            <h1>Exclusive Access to Digital Fortunes</h1>
-            <p>Join the inner circle where data meets wealth. We curate the most exclusive financial assets in the digital age. No one else has this level of access.</p>
-            <a href="#join" class="cta-btn">Request Invitation</a>
-        </section>
+<header><div class="wrap">
+  <span class="logo">HOURSEC</span>
+  <a class="btn sm" data-tg><svg><use href="#tg"/></svg>Entrar no Telegram</a>
+</div></header>
 
-        <div class="stats">
-            <div class="stat-item">
-                <div class="stat-value">10M+</div>
-                <div class="stat-label">Assets Processed</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">98%</div>
-                <div class="stat-label">Success Rate</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">24/7</div>
-                <div class="stat-label">Live Drops</div>
-            </div>
-        </div>
+<main>
+<section class="hero"><div class="wrap">
+  <span class="tag"><i></i>Comunidade aberta por tempo limitado</span>
+  <h1>Os bastidores da fama e do status começam aqui.</h1>
+  <p>A Hoursec reúne entretenimento exclusivo, networking e conversas sobre oportunidades de renda, tudo em um só lugar: o nosso canal no Telegram.</p>
+  <a class="btn pulse" data-tg><svg><use href="#tg"/></svg>Entrar para a Hoursec no Telegram</a>
+  <div><div class="timer glass" role="timer">Vagas gratuitas no grupo encerram em <b id="cd">--:--:--</b></div></div>
+</div></section>
 
-        <section class="grid">
-            <div class="card">
-                <h3>Prime Source</h3>
-                <p>Direct feed from high-tier breaches. We filter out the noise, leaving only the premium assets that guarantee maximum yield. From Amex to Visa, we have it all.</p>
-            </div>
-            <div class="card">
-                <h3>Instant Verification</h3>
-                <p>Our proprietary algorithm verifies every single card in real-time. No dead wood. No wasted time. Every asset is checked for balance, issuer, and geolocation before it hits the feed.</p>
-            </div>
-            <div class="card">
-                <h3>The Ostentation Factor</h3>
-                <p>It's not just about money; it's about the lifestyle. Our members turn raw data into luxury. Watch as our community flexes their hauls, from high-end electronics to crypto stacks.</p>
-            </div>
-        </section>
+<section class="game rv"><div class="wrap">
+  <h2>Gire a Roleta VIP</h2>
+  <p class="lead" style="margin-inline:auto">Toque no botão e descubra qual benefício da Hoursec abre o seu acesso.</p>
+  <div class="stage">
+    <div class="ptr"></div>
+    <svg id="wheel" viewBox="-160 -160 320 320" aria-label="Roleta de benefícios VIP"></svg>
+    <div class="hub">VIP</div>
+  </div>
+  <button class="btn spin pulse" id="spin">Girar a roleta</button>
+  <div class="result glass" id="res" role="status" aria-live="polite">
+    <h3>Acesso VIP liberado!</h3>
+    <p id="resTxt"></p>
+    <a class="btn" data-tg><svg><use href="#tg"/></svg>Resgatar meu acesso no Telegram</a>
+  </div>
+</div></section>
 
-        <footer id="join">
-            <p style="margin-bottom: 1rem; color: var(--text-muted);">Ready to join the elite? The channel is always active.</p>
-            <a href="https://t.me/hoursec_channel" class="channel-link" target="_blank">
-                <svg viewBox="0 0 24 24">
-                    <path d="M23.414 12.947c0-.512-.307-.97-.782-1.141l-9.965-3.507c-.185-.065-.382-.103-.585-.103-.19 0-.373.034-.543.094l-4.185 1.512-1.903.686c-.16.058-.337.09-.528.09-.498 0-.93-.208-1.234-.536-.092-.1-.173-.21-.238-.326-.117-.214-.185-.459-.185-.718 0-.391.13-.75.347-1.037.106-.142.236-.268.385-.372l4.62-3.366 5.45-3.963c.238-.174.526-.276.838-.276.45 0 .848.214 1.093.543.076.105.14.22.188.342.076.19.119.4.119.62 0 .314-.078.609-.217.868-.09.165-.203.312-.336.439l-5.45 4.92-2.828 2.557c-.28.252-.65.404-1.052.404-.462 0-.869-.183-1.16-.474-.154-.154-.282-.34-.368-.548-.07-.17-.11-.357-.11-.554 0-.24.05-.466.14-.67.07-.16.166-.303.283-.426.205-.214.483-.35.786-.35.233 0 .45.062.638.172l1.924 1.18c.285.175.625.275.99.275.433 0 .822-.153 1.126-.41l.038-.034 8.475-7.643c.246-.22.568-.354.917-.354.424 0 .797.2.995.502.06.1.105.21.13.326.02.094.032.193.032.294 0 .18-.032.352-.092.512-.054.145-.13.275-.225.385-.164.185-.385.303-.63.333l-11.18 1.42c-.14.018-.29.028-.446.028-.47 0-.884-.152-1.21-.41l-.025-.022-2.78-2.05c-.26-.19-.56-.302-.88-.302-.427 0-.8.202-1.03.512-.08.108-.145.23-.19.36-.03.094-.046.194-.046.297 0 .14.02.276.06.405.04.13.105.248.19.35.16.194.39.32.64.36l2.82.42c.36.053.67.25.85.53.11.17.17.37.17.58 0 .24-.07.46-.19.65-.12.19-.28.34-.48.44-.13.07-.28.11-.43.13l-2.04.24c-.18.02-.37.03-.56.03-.46 0-.86-.15-1.17-.41l-.02-.02-1.35-1.15c-.21-.18-.48-.29-.77-.29-.38 0-.71.18-.91.46-.06.09-.11.19-.14.3-.02.08-.03.17-.03.26 0 .12.02.23.05.34.03.11.08.21.15.3.13.17.32.28.53.31l1.37.2c.34.05.64.24.83.52.12.18.18.39.18.61 0 .25-.07.48-.2.68-.13.2-.31.36-.52.47-.14.08-.3.12-.46.14l-1.5.18c-.19.02-.4.03-.61.03-.48 0-.9-.16-1.23-.43l-.02-.02-1.53-1.3c-.24-.2-.55-.32-.88-.32-.44 0-.82.21-1.05.53-.08.11-.14
+<section class="rv"><div class="wrap">
+  <h2>O que rola dentro da Hoursec</h2>
+  <p class="lead">Um canal vivo, com movimento todos os dias e gente com os mesmos interesses que você.</p>
+  <div class="grid cols">
+    <div class="feed glass">
+      <h3>Atividade da comunidade <small>exemplos ilustrativos</small></h3>
+      <ul id="feed"></ul>
+    </div>
+    <div class="pillars">
+      <article class="card glass"><span class="ic">🤝</span><h3>Networking</h3><p>Conecte-se com criadores, empreendedores e pessoas que circulam no meio do entretenimento.</p></article>
+      <article class="card glass"><span class="ic">🎬</span><h3>Entretenimento exclusivo</h3><p>Bastidores, novidades e conteúdos que não chegam ao feed público.</p></article>
+      <article class="card glass"><span class="ic">💡</span><h3>Estratégias de renda</h3><p>Ideias e discussões sobre oportunidades. Cada membro decide o que aplicar, e não há promessa de resultado.</p></article>
+    </div>
+  </div>
+</div></section>
+
+<section class="final rv"><div class="wrap"><div class="glass">
+  <h2>Sua vaga está esperando</h2>
+  <p>Entre agora, conheça a comunidade e escolha o quanto quer participar.</p>
+  <a class="btn pulse" data-tg><svg><use href="#tg"/></svg>Entrar para a Hoursec no Telegram</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <strong>© <span id="yr">2026</span> Hoursec</strong>. Todos os direitos reservados.
+  <p>Aviso: os resultados variam conforme a dedicação, o perfil e as escolhas de cada membro. Nenhum ganho é garantido.</p>
+</div></footer>
+
+<script>
+/* >>> Troque pelo link real do seu canal <<< */
+const TELEGRAM_LINK = "[SEU_LINK_DO_TELEGRAM]";
+document.querySelectorAll("[data-tg]").forEach(a=>{a.href=TELEGRAM_LINK;a.target="_blank";a.rel="noopener"});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* Contador: encerra à meia-noite (horário do visitante) */
+const cd=document.getElementById("cd"),p2=n=>String(n).padStart(2,"0");
+function tick(){const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const s=Math.floor((e-n)/1000);
+  cd.textContent=`${p2(Math.floor(s/3600))}:${p2(Math.floor(s%3600/60))}:${p2(s%60)}`}
+tick();setInterval(tick,1000);
+
+/* Roleta */
+const prizes=[
+  ["Bastidores","Você girou “Bastidores”: conteúdo dos bastidores da fama, antes de todo mundo."],
+  ["Networking","Você girou “Networking”: acesso às conversas com criadores e empreendedores."],
+  ["Insights","Você girou “Insights”: ideias e análises liberadas pela equipe Hoursec."],
+  ["Exclusivos","Você girou “Exclusivos”: entretenimento que não aparece no feed público."],
+  ["Comunidade","Você girou “Comunidade”: entrada direta no grupo ativo da Hoursec."],
+  ["Oportunidades","Você girou “Oportunidades”: acesso às discussões sobre renda e novos projetos."]
+];
+const N=prizes.length,A=360/N,R=150,wheel=document.getElementById("wheel"),fills=["#1b1535","#1f1a0b","#0c2018"];
+const pt=(d,r)=>[(r*Math.sin(d*Math.PI/180)).toFixed(1),(-r*Math.cos(d*Math.PI/180)).toFixed(1)];
+let h='<circle r="156" fill="none" stroke="#d4af37" stroke-width="4"/>';
+prizes.forEach((p,i)=>{const[a,b]=pt(i*A,R),[c,d]=pt((i+1)*A,R),m=i*A+A/2;
+  h+=`<path d="M0 0L${a} ${b}A${R} ${R} 0 0 1 ${c} ${d}Z" fill="${fills[i%3]}" stroke="#d4af37" stroke-width="1.5"/>
+  <text transform="rotate(${m}) translate(0,-98)" text-anchor="middle" fill="#f3d77a" font-family="Montserrat" font-weight="800" font-size="12">${p[0]}</text>`});
+wheel.innerHTML=h;
+let rot=0,busy=false;const btn=document.getElementById("spin"),res=document.getElementById("res");
+btn.addEventListener("click",()=>{
+  if(busy)return;busy=true;btn.disabled=true;btn.textContent="Girando...";res.classList.remove("show");
+  const i=Math.floor(Math.random()*N),stop=(360-(i*A+A/2))%360;
+  rot=(Math.floor(rot/360)+6)*360+stop;wheel.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{document.getElementById("resTxt").textContent=prizes[i][1];res.classList.add("show");
+    res.scrollIntoView({behavior:"smooth",block:"center"});
+    btn.disabled=false;busy=false;btn.textContent="Girar de novo"},5200);
+});
+
+/* Feed dinâmico (exemplos ilustrativos, sem nomes ou valores) */
+const evs=[["🟢","Novo membro entrou no VIP"],["💡","Novo insight liberado pela Hoursec"],["🎬","Bastidores novos no canal"],["🤝","Conversa de networking aberta"],["🔔","Aviso importante fixado no grupo"],["🔥","Comunidade ativa agora"]];
+const feed=document.getElementById("feed");let k=0;
+function add(){const[e,t]=evs[k++%evs.length],li=document.createElement("li");
+  li.innerHTML=`<span class="ic">${e}</span><span>${t}</span><em>agora</em>`;feed.prepend(li);
+  while(feed.children.length>5)feed.lastChild.remove();
+  [...feed.children].slice(1).forEach(x=>x.querySelector("em").textContent="há instantes")}
+for(let i=0;i<3;i++)add();setInterval(add,3400);
+
+/* Revelação ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
